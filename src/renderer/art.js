@@ -10,17 +10,17 @@
     scene: () => `<svg viewBox="0 0 760 520" preserveAspectRatio="xMaxYMax meet">
       <defs><radialGradient id="halo"><stop offset=".35" stop-color="#ffe9a0" stop-opacity=".8"/><stop offset="1" stop-color="#ffc83d" stop-opacity="0"/></radialGradient></defs>
       <ellipse class="shadow shadow-bird" cx="545" cy="499" rx="105" ry="10" fill="#000" opacity=".28"/>
-      <ellipse class="shadow shadow-god" cx="300" cy="499" rx="66" ry="8" fill="#000" opacity=".28"/>
+      <ellipse class="shadow shadow-god" cx="300" cy="499" rx="54" ry="8" fill="#000" opacity=".28"/>
       <g class="ground">
         <g class="peacock">${image('peacock', 396, 170, 343, 332)}</g>
         <g class="god">
           <g class="breathe">
-            <circle class="halo" cx="297" cy="222" r="78" fill="url(#halo)"/>
-            ${image('muruga', 232, 168, 158, 334)}
+            <circle class="halo" cx="304" cy="286" r="68" fill="url(#halo)"/>
+            ${image('muruga', 240, 230, 124, 272)}
           </g>
         </g>
       </g>
-      <g class="flyer"><g class="soar"><foreignObject x="118" y="70" width="620" height="399"><video class="wings" src="${src('ride')}" width="620" height="399" muted loop autoplay playsinline></video></foreignObject></g></g>
+      <g class="flyer"><g class="soar"><foreignObject x="118" y="66" width="620" height="407"><video class="wings" src="${src('ride')}" width="620" height="407" muted loop autoplay playsinline></video></foreignObject></g></g>
       <g class="sparks"></g>
     </svg>`
   };
