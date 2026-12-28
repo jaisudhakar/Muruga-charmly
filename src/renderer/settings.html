@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'">
+  <title>Vel Buddy settings</title>
+  <style>
+    :root { color-scheme: light dark; }
+    body { font: 14px system-ui, "Segoe UI", Ubuntu, sans-serif; margin: 20px; }
+    fieldset { border: 1px solid #8884; border-radius: 10px; margin: 0 0 14px; padding: 10px 14px; }
+    legend { font-weight: 600; }
+    .row { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 8px 0; }
+    input[type=number] { width: 64px; }
+    button { padding: 8px 18px; border-radius: 8px; border: 0; background: #b3261e; color: #fff; font-weight: 600; cursor: pointer; }
+    #saved { margin-left: 10px; }
+  </style>
+</head>
+<body>
+  <form id="form">
+    <fieldset>
+      <legend>Reminders (minutes)</legend>
+      <div class="row"><label><input type="checkbox" id="water-on"> 💧 Water</label><input type="number" id="water-every" min="1" max="480" aria-label="Water interval"></div>
+      <div class="row"><label><input type="checkbox" id="stretch-on"> 🧘 Stretch</label><input type="number" id="stretch-every" min="1" max="480" aria-label="Stretch interval"></div>
+      <div class="row"><label><input type="checkbox" id="eyes-on"> 👀 Eye rest</label><input type="number" id="eyes-every" min="1" max="480" aria-label="Eye rest interval"></div>
+      <div class="row"><label for="snooze">After “No”, come back in</label><input type="number" id="snooze" min="1" max="120"></div>
+    </fieldset>
+    <fieldset>
+      <legend>Working hours</legend>
+      <div class="row"><label><input type="checkbox" id="hours-on"> Only remind me between</label></div>
+      <div class="row"><input type="time" id="from" aria-label="From"> and <input type="time" id="to" aria-label="To"></div>
+    </fieldset>
+    <div class="row"><label><input type="checkbox" id="login"> Start when I log in</label></div>
+    <button type="submit">Save</button><span id="saved" role="status"></span>
+  </form>
+  <script src="settings.js"></script>
+</body>
+</html>
