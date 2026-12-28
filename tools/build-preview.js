@@ -9,7 +9,8 @@ const read = (f) => fs.readFileSync(path.join(root, 'src/renderer', f), 'utf8');
 
 const images = {};
 for (const name of ['muruga', 'peacock', 'ride']) {
-  images[name] = 'data:image/webp;base64,' + fs.readFileSync(path.join(root, 'src/renderer/img', name + '.webp')).toString('base64');
+  const [type, ext] = name === 'ride' ? ['video/webm', 'webm'] : ['image/webp', 'webp'];
+  images[name] = `data:${type};base64,` + fs.readFileSync(path.join(root, 'src/renderer/img', `${name}.${ext}`)).toString('base64');
 }
 
 const html = `<!DOCTYPE html>

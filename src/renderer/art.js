@@ -2,7 +2,7 @@
 // Photo-real artwork (AI-generated for this project). Stage is 760 x 520, ground at y = 500.
 (function () {
   // The web preview sets VEL_IMG to inline the pictures; the app loads them from disk.
-  const src = (name) => (window.VEL_IMG && window.VEL_IMG[name]) || `img/${name}.webp`;
+  const src = (name) => (window.VEL_IMG && window.VEL_IMG[name]) || `img/${name}.${name === 'ride' ? 'webm' : 'webp'}`;
   const image = (name, x, y, width, height) =>
     `<image href="${src(name)}" x="${x}" y="${y}" width="${width}" height="${height}"/>`;
 
@@ -20,7 +20,7 @@
           </g>
         </g>
       </g>
-      <g class="flyer"><g class="soar">${image('ride', 118, 62, 620, 415)}</g></g>
+      <g class="flyer"><g class="soar"><foreignObject x="118" y="70" width="620" height="399"><video class="wings" src="${src('ride')}" width="620" height="399" muted loop autoplay playsinline></video></foreignObject></g></g>
       <g class="sparks"></g>
     </svg>`
   };

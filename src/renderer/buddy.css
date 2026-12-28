@@ -13,7 +13,7 @@
 .yes { background: #b3261e; color: #fff; }
 .no { background: transparent; color: #b3261e; }
 
-.stage svg image { filter: drop-shadow(0 3px 6px rgba(0, 0, 0, .35)); }
+.stage svg image, .stage svg .wings { filter: drop-shadow(0 3px 6px rgba(0, 0, 0, .35)); }
 .halo { transform-box: fill-box; transform-origin: center; animation: glow 2.4s ease-in-out infinite alternate; }
 [data-phase="flying"] .soar { transform-box: fill-box; transform-origin: center; animation: soar .7s ease-in-out infinite alternate; }
 [data-phase="waiting"] .breathe { transform-box: fill-box; transform-origin: bottom; animation: breathe 2.6s ease-in-out infinite alternate; }
@@ -21,7 +21,7 @@
 .petal { animation: fall 2.2s ease-in both; transform-box: fill-box; transform-origin: center; }
 
 @keyframes pop { from { transform: scale(.6); opacity: 0; } }
-@keyframes soar { from { transform: translateY(-7px) rotate(-1.6deg); } to { transform: translateY(7px) rotate(1.6deg); } }
+@keyframes soar { from { transform: translateY(-5px); } to { transform: translateY(5px); } }
 @keyframes glow { from { opacity: .6; transform: scale(.95); } to { opacity: 1; transform: scale(1.08); } }
 @keyframes burst { from { transform: scale(1.2); } to { transform: scale(1.8); } }
 @keyframes breathe { to { transform: scale(1.006, 1.012); } }

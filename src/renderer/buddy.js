@@ -35,6 +35,8 @@
       </div>`;
     const $ = (s) => el.querySelector(s);
     const flyer = $('.flyer');
+    const wings = $('.wings');
+    wings.muted = true; // required before a script may start it
     const god = $('.god');
     const ground = $('.ground');
     const bubble = $('.bubble');
@@ -60,6 +62,7 @@
       dismounted(0);
       bubble.hidden = true;
       el.dataset.phase = 'away';
+      wings.pause();
     }
 
     function phase(name) {
@@ -119,6 +122,7 @@
       if (busy) return null;
       busy = true;
       hidden();
+      wings.play().catch(() => {});
       phase('flying');
       await flyIn();
       phase('landing');
@@ -154,6 +158,7 @@
 
       bubble.hidden = true;
       phase('landing');
+      wings.play().catch(() => {});
       await mount();
       phase('flying');
       await flyOut();
