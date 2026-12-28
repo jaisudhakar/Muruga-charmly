@@ -18,6 +18,7 @@ const html = `<!DOCTYPE html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Vel Buddy preview</title>
+<meta name="claude:search" content="A clickable preview of Vel Buddy, a desktop reminder buddy where Muruga flies in on a peacock to ask about water, stretching and eye rest. Pick a reminder and answer Yes or No.">
 <style>
 ${read('buddy.css')}
 body { margin: 0; padding: 20px; background: #15120f; color: #f6ead8; font-family: system-ui, "Segoe UI", sans-serif; }
