@@ -38,7 +38,7 @@ npm install
 npm test
 npm start            # or: npm run demo
 npm run dist:linux   # AppImage + deb
-npm run dist:win     # installer + portable exe
+npm run dist:win     # on Windows: installer + portable exe; on Linux: portable exe + zip
 npm run preview      # preview.html: the animation in a browser
 ```
 

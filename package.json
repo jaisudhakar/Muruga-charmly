@@ -15,7 +15,7 @@
     "test": "node --test test/*.test.js",
     "preview": "node tools/build-preview.js",
     "dist:linux": "electron-builder --linux --publish never",
-    "dist:win": "electron-builder --win --publish never"
+    "dist:win": "node tools/dist-win.js"
   },
   "devDependencies": {
     "electron": "45.8.2",
