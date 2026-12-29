@@ -4,7 +4,6 @@ const fs = require('node:fs');
 const path = require('node:path');
 const { MIN, KINDS, normalise, Scheduler } = require('./scheduler');
 
-const STAGE = { width: 760, height: 520 };
 const IDLE_SECONDS = 5 * 60;
 const root = path.join(__dirname, '..');
 const isLinux = process.platform === 'linux';
@@ -48,7 +47,8 @@ function applyLoginItem() {
 
 function createBuddyWindow() {
   buddy = new BrowserWindow({
-    ...STAGE,
+    width: 760,
+    height: 520,
     show: false,
     frame: false,
     transparent: true,
@@ -68,21 +68,28 @@ function createBuddyWindow() {
   buddy.on('closed', () => { buddy = null; visiting = null; });
 }
 
-/** Sit in the bottom-right corner of whichever screen the mouse is on. */
+/** Cover the whole screen the mouse is on (not the taskbar), so the peacock can fly across it. */
 function placeBuddy() {
-  const { workArea: a } = screen.getDisplayNearestPoint(screen.getCursorScreenPoint());
-  const width = Math.min(STAGE.width, a.width);
-  const height = Math.min(STAGE.height, a.height);
-  buddy.setBounds({ x: a.x + a.width - width, y: a.y + a.height - height, width, height });
+  const { workArea } = screen.getDisplayNearestPoint(screen.getCursorScreenPoint());
+  buddy.setResizable(true); // some Linux window managers refuse a new size otherwise
+  buddy.setBounds(workArea);
+  buddy.setResizable(false);
 }
 
 /** Only the buddy and the bubble should catch clicks; everything else passes through. */
 function setClickable(rects) {
   if (!buddy) return;
-  if (isLinux) {
-    // setShape also clips drawing, so use the whole window while the peacock is flying.
+  if (!isLinux) return; // Windows forwards the mouse and lets the page decide (see 'hover')
+  if (rects && rects.length) {
+    // Waiting: only Muruga, the peacock and the bubble are drawn, and they take clicks.
+    buddy.setIgnoreMouseEvents(false);
+    buddy.setShape(rects);
+  } else {
+    // Flying: the whole screen is drawn (setShape also clips drawing) and every click passes through.
+    // An empty list would hide the window on Linux, so give the full rectangle.
     const [width, height] = buddy.getContentSize();
-    buddy.setShape(rects && rects.length ? rects : [{ x: 0, y: 0, width, height }]);
+    buddy.setShape([{ x: 0, y: 0, width, height }]);
+    buddy.setIgnoreMouseEvents(true);
   }
 }
 

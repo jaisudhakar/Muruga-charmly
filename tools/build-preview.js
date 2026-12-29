@@ -33,8 +33,9 @@ p.sub { margin: 0 0 14px; opacity: .75; }
 .win { position: absolute; left: 6%; top: 8%; width: 52%; height: 62%; border-radius: 8px; background: #fbfbfb; opacity: .93; }
 .win i { display: block; height: 2.2%; margin: 5% 8%; background: #d5d8de; border-radius: 4px; }
 .bar { position: absolute; inset: auto 0 0 0; height: 7%; background: #101014d9; }
-/* The app's window is 760x520; scale it to fit this pretend screen. */
-.holder { position: absolute; right: 0; bottom: 7%; width: 760px; height: 520px; transform-origin: bottom right; }
+/* The app's window covers a whole screen; shrink a 1440px-wide one to fit this pretend screen. */
+.holder { position: absolute; left: 0; top: 0; transform-origin: top left; }
+.holder #stage { width: 100%; height: 100%; }
 </style>
 </head>
 <body>
@@ -55,7 +56,13 @@ ${read('buddy.js')}
 const KINDS = ${JSON.stringify(KINDS)};
 const desktop = document.querySelector('.desktop');
 const holder = document.querySelector('.holder');
-const fit = () => holder.style.transform = 'scale(' + Math.min(1, desktop.clientWidth / 760, desktop.clientHeight * 0.93 / 520) + ')';
+const fit = () => {
+  const k = desktop.clientWidth / 1440;
+  holder.style.width = 1440 + 'px';
+  holder.style.height = desktop.clientHeight * 0.93 / k + 'px';
+  holder.style.transform = 'scale(' + k + ')';
+};
+fit();
 new ResizeObserver(fit).observe(desktop);
 const buddy = window.VelBuddy.createBuddy(document.getElementById('stage'));
 const controls = document.querySelector('.controls');

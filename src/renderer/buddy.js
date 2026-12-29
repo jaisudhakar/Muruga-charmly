@@ -3,12 +3,13 @@
 (function () {
   const STAND = { x: 300 }; // where Muruga stands beside the peacock
   const BACK = { x: 210, y: -70 }; // offset from there to the peacock's back
-  const AWAY = { x: 660, y: -360 }; // off the right of the stage
+  const MID = 428; // the flying picture's centre line, to turn the bird round
   const SVGNS = 'http://www.w3.org/2000/svg';
 
   const lerp = (a, b, t) => a + (b - a) * t;
   const easeOut = (t) => 1 - Math.pow(1 - t, 3);
   const easeIn = (t) => t * t * t;
+  const smooth = (t) => t * t * (3 - 2 * t);
   const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
   function tween(ms, step) {
@@ -44,7 +45,13 @@
     let busy = false;
     let reply = null;
 
-    const flyTo = (x, y) => flyer.setAttribute('transform', `translate(${x} ${y})`);
+    /** face: 1 = facing left (as drawn), -1 = facing right; values between turn it round. */
+    const flyTo = (x, y, face = 1) =>
+      flyer.setAttribute('transform', `translate(${x} ${y}) translate(${MID} 0) scale(${face} 1) translate(${-MID} 0)`);
+    // The scene is 760 x 520 in the bottom-right corner; the screen reaches further up and left.
+    const screenSize = () => ({ w: Math.max(760, el.clientWidth), h: Math.max(520, el.clientHeight) });
+    const offLeft = () => -screenSize().w - 60; // x where the whole bird is past the left edge
+    const nearTop = () => 560 - screenSize().h; // y where the bird flies close to the top
     const groundShadows = (bird, man) => {
       $('.shadow-bird').style.opacity = bird;
       $('.shadow-god').style.opacity = man;
@@ -58,7 +65,7 @@
     }
 
     function hidden() {
-      flyTo(AWAY.x, AWAY.y);
+      flyTo(offLeft(), nearTop(), -1);
       dismounted(0);
       bubble.hidden = true;
       el.dataset.phase = 'away';
@@ -73,21 +80,33 @@
         const r = node.getBoundingClientRect();
         return { x: Math.floor(r.x) - 12, y: Math.floor(r.y) - 12, width: Math.ceil(r.width) + 24, height: Math.ceil(r.height) + 24 };
       };
+      // The bubble pops in with a scale animation, so use its layout box, not its painted size.
+      const bubbleBox = { x: bubble.offsetLeft - 16, y: bubble.offsetTop - 16, width: bubble.offsetWidth + 32, height: bubble.offsetHeight + 32 };
       // Everything that is drawn must be inside a rect, or Linux clips it.
-      hooks.clickable([box(god), box($('.peacock')), box(bubble), box($('.shadow-god')), box($('.shadow-bird'))]);
+      hooks.clickable([box(god), box($('.peacock')), bubbleBox, box($('.shadow-god')), box($('.shadow-bird'))]);
     }
 
-    const flyIn = () => tween(3000, (t) => {
-      const e = easeOut(t);
-      flyTo(lerp(AWAY.x, 0, e), lerp(AWAY.y, 20, e) + Math.sin(t * Math.PI * 4) * 16 * (1 - t));
-    });
+    // In from the left edge, high across the screen, down to the corner, then turn to face left.
+    const flyIn = () => {
+      const x0 = offLeft();
+      const y0 = nearTop();
+      return tween(3500 + screenSize().w, (t) => {
+        const e = easeOut(t);
+        const drop = smooth(Math.min(1, t * 1.25)); // comes down before it arrives
+        const face = t < 0.82 ? -1 : lerp(-1, 1, smooth((t - 0.82) / 0.18));
+        flyTo(lerp(x0, 0, e), lerp(y0, 20, drop) + Math.sin(t * Math.PI * 5) * 14 * (1 - t), face);
+      });
+    };
 
-    const flyOut = () => tween(2200, (t) => {
-      const e = easeIn(t);
-      // Out over the top left: the peacock faces left.
-      flyTo(lerp(0, -820, e), lerp(20, -420, e) - Math.sin(t * Math.PI) * 30);
-      flyer.style.opacity = 1 - Math.max(0, t - 0.75) * 4;
-    });
+    // Out to the top left, the way the peacock faces.
+    const flyOut = () => {
+      const x1 = offLeft();
+      const y1 = nearTop() - 260;
+      return tween(2500 + screenSize().w * 0.9, (t) => {
+        const e = easeIn(t);
+        flyTo(lerp(0, x1, e), lerp(20, y1, e) - Math.sin(t * Math.PI) * 40);
+      });
+    };
 
     const stepDown = () => tween(900, (t) => dismounted(t));
     const mount = () => tween(900, (t) => dismounted(1 - t));
